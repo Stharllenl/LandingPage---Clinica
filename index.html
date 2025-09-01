@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clínica Vida Plena — Cuidado médico humanizado e acessível</title>
+    <meta
+      name="description"
+      content="Agende sua consulta em poucos cliques. Atendimento humanizado, equipe especializada e estrutura completa. Convênios e particular." />
+    <meta name="theme-color" content="#10b981" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Clínica Vida Plena — Cuidado médico humanizado" />
+    <meta
+      property="og:description"
+      content="Agendamento rápido, convênios e equipe especializada. Fale com a gente agora mesmo." />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1584982751630-c0722e3f67a0?w=1200" />
+    <meta property="og:url" content="https://seudominio.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style>
+      /* ===== Reset + Tokens ===== */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+        color: #0f172a;
+        background: #ffffff;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :root {
+        --brand: #10b981; /* Verde clínico */
+        --brand-600: #059669;
+        --bg-soft: #f0fdf4;
+        --ink: #0f172a;
+        --ink-soft: #334155;
+        --radius: 16px;
+        --shadow: 0 10px 25px rgba(2, 8, 23, 0.08);
+        --container: 1100px;
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 32px));
+        margin-inline: auto;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 14px 18px;
+        border-radius: calc(var(--radius) - 4px);
+        font-weight: 600;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: transform 0.06s ease, box-shadow 0.2s ease,
+          background 0.2s ease, border-color 0.2s ease;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn.primary {
+        background: var(--brand);
+        color: #fff;
+        box-shadow: var(--shadow);
+      }
+      .btn.primary:hover {
+        background: var(--brand-600);
+      }
+      .btn.ghost {
+        background: #fff;
+        border-color: #e2e8f0;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.35rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        color: var(--brand-600);
+        background: #dcfce7;
+        border: 1px solid #bbf7d0;
+      }
+      .muted {
+        color: var(--ink-soft);
+      }
+      .grid {
+        display: grid;
+        gap: 24px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: 0 1px 0 rgba(2, 8, 23, 0.02);
+      }
+
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: auto;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .skip:focus {
+        left: 16px;
+        top: 16px;
+        width: auto;
+        height: auto;
+        background: #fff;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(1.2) blur(8px);
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.9),
+          rgba(255, 255, 255, 0.6)
+        );
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: conic-gradient(
+          from 210deg at 50% 50%,
+          var(--brand),
+          #34d399 33%,
+          #22c55e 66%,
+          var(--brand)
+        );
+        box-shadow: inset 0 0 0 3px #fff, var(--shadow);
+      }
+      .nav a {
+        opacity: 0.9;
+      }
+      .nav a:hover {
+        opacity: 1;
+      }
+      .navlinks {
+        display: none;
+        gap: 14px;
+      }
+      @media (min-width: 860px) {
+        .navlinks {
+          display: flex;
+        }
+      }
+
+      .hero {
+        position: relative;
+        isolation: isolate;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -80px -10% auto -10%;
+        height: 420px;
+        z-index: -1;
+        background: radial-gradient(
+          1200px 420px at 50% 0%,
+          #dcfce7 0,
+          #f8fafc 60%,
+          transparent 100%
+        );
+      }
+      .hero-wrap {
+        display: grid;
+        gap: 28px;
+        align-items: center;
+        padding: 48px 0 24px;
+      }
+      .hero h1 {
+        font-size: clamp(28px, 4vw, 44px);
+        line-height: 1.1;
+        margin: 8px 0;
+      }
+      .hero p {
+        font-size: clamp(16px, 2vw, 18px);
+        color: var(--ink-soft);
+        margin: 0 0 6px;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .stats {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        align-items: center;
+        color: var(--ink-soft);
+      }
+
+      section {
+        padding: 48px 0;
+      }
+      .section-title {
+        font-size: clamp(22px, 3vw, 32px);
+        margin: 0 0 8px;
+      }
+      .section-desc {
+        margin: 0 0 24px;
+        color: var(--ink-soft);
+      }
+
+      .features {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+      .feature h3 {
+        margin: 8px 0 6px;
+        font-size: 1.05rem;
+      }
+      .icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: #dcfce7;
+        color: var(--brand-600);
+      }
+
+      .steps {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        counter-reset: step;
+      }
+      .step {
+        position: relative;
+        padding-left: 14px;
+      }
+      .step::before {
+        counter-increment: step;
+        content: counter(step);
+        position: absolute;
+        left: -6px;
+        top: -8px;
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--brand);
+        color: #fff;
+        font-weight: 700;
+        box-shadow: var(--shadow);
+      }
+
+      .testimonials {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      .quote {
+        font-size: 0.98rem;
+      }
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e2e8f0;
+      }
+
+      .lead {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+      }
+      .form {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        padding: 22px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .form label {
+        display: block;
+        font-weight: 600;
+        margin: 12px 0 6px;
+      }
+      .form input,
+      .form textarea,
+      .form select {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        outline: none;
+      }
+      .form input:focus,
+      .form textarea:focus,
+      .form select:focus {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+      }
+      @media (max-width: 920px) {
+        .lead {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      details {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        background: #fff;
+      }
+      details + details {
+        margin-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      footer {
+        padding: 48px 0 56px;
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+        color: var(--ink-soft);
+      }
+      .foot {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1.2fr repeat(3, 1fr);
+      }
+      @media (max-width: 860px) {
+        .foot {
+          grid-template-columns: 1fr;
+        }
+      }
+      .center {
+        text-align: center;
+      }
+      .pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        font-size: 0.85rem;
+      }
+      .spacer {
+        height: 1px;
+        background: #e2e8f0;
+        margin: 24px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <header>
+      <div class="container nav" role="navigation" aria-label="Principal">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <span>Clínica Vida Plena</span>
+        </div>
+        <nav class="navlinks">
+          <a href="#beneficios">Benefícios</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#contato" class="pill">Agendar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- ===== Hero ===== -->
+      <section class="hero">
+        <div class="container hero-wrap">
+          <span class="badge">Agendamento online • Resposta rápida</span>
+          <h1>Saúde com acolhimento e eficiência</h1>
+          <p>
+            Consultas presenciais e por telemedicina. Equipe multidisciplinar,
+            estrutura completa e valores acessíveis.
+          </p>
+          <div class="hero-cta">
+            <a href="#contato" class="btn primary" data-cta="hero_agendar"
+              >Agendar consulta</a
+            >
+            <a href="#beneficios" class="btn ghost" data-cta="hero_saber_mais"
+              >Saber mais</a
+            >
+          </div>
+          <div class="stats">
+            <span
+              >🏥 Especialidades: Clínica Geral, Pediatria, Ginecologia,
+              Cardiologia, Odontologia</span
+            >
+            <span>•</span>
+            <span>📍 Centro • Fácil acesso • Estacionamento</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Benefícios ===== -->
+      <section id="beneficios">
+        <div class="container">
+          <h2 class="section-title">Por que a Vida Plena?</h2>
+          <p class="section-desc">
+            Atendimento humanizado com foco em prevenção, diagnóstico rápido e
+            acompanhamento contínuo.
+          </p>
+          <div class="grid features">
+            <article class="card feature">
+              <div class="icon" aria-hidden="true">⏱️</div>
+              <h3>Agendamento sem fila</h3>
+              <p class="muted">
+                Marque online e receba confirmação por e-mail/WhatsApp.
+              </p>
+            </article>
+            <article class="card feature">
+              <div class="icon" aria-hidden="true">🧑‍⚕️</div>
+              <h3>Equipe especializada</h3>
+              <p class="muted">
+                Profissionais experientes e atualizados nas melhores práticas.
+              </p>
+            </article>
+            <article class="card feature">
+              <div class="icon" aria-hidden="true">💳</div>
+              <h3>Convênios e particular</h3>
+              <p class="muted">
+                Aceitamos principais planos e oferecemos valores acessíveis.
+              </p>
+            </article>
+            <article class="card feature">
+              <div class="icon" aria-hidden="true">🧪</div>
+              <h3>Exames integrados</h3>
+              <p class="muted">
+                Coleta local e parceiros para resultados rápidos.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Como funciona ===== -->
+      <section id="como-funciona" style="background: var(--bg-soft)">
+        <div class="container">
+          <h2 class="section-title">Como funciona</h2>
+          <p class="section-desc">
+            Três passos simples para cuidar da sua saúde.
+          </p>
+          <div class="grid steps">
+            <div class="card step">
+              <h3>1. Agende online</h3>
+              <p class="muted">
+                Preencha o formulário com especialidade e melhor horário.
+              </p>
+            </div>
+            <div class="card step">
+              <h3>2. Confirmação</h3>
+              <p class="muted">
+                Você recebe confirmação por e-mail e WhatsApp.
+              </p>
+            </div>
+            <div class="card step">
+              <h3>3. Consulta</h3>
+              <p class="muted">
+                Atendimento no endereço informado ou por telemedicina.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Depoimentos ===== -->
+      <section>
+        <div class="container">
+          <h2 class="section-title">O que nossos pacientes dizem</h2>
+          <div class="grid testimonials">
+            <figure class="card">
+              <blockquote class="quote">
+                “Fui atendida com muito carinho e rapidez. Recomendo a todos!”
+              </blockquote>
+              <figcaption
+                class="muted"
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  margin-top: 10px;
+                ">
+                <div class="avatar" aria-hidden="true"></div>
+                <div>
+                  <strong>Patrícia R.</strong><br /><small
+                    >Paciente de Ginecologia</small
+                  >
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="card">
+              <blockquote class="quote">
+                “Consegui consulta no mesmo dia e já saí com os exames
+                encaminhados.”
+              </blockquote>
+              <figcaption
+                class="muted"
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  margin-top: 10px;
+                ">
+                <div class="avatar" aria-hidden="true"></div>
+                <div>
+                  <strong>Leonardo M.</strong><br /><small>Clínica Geral</small>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="card">
+              <blockquote class="quote">
+                “Telemedicina funcionou perfeitamente. Equipe muito atenciosa.”
+              </blockquote>
+              <figcaption
+                class="muted"
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  margin-top: 10px;
+                ">
+                <div class="avatar" aria-hidden="true"></div>
+                <div>
+                  <strong>Júlia A.</strong><br /><small>Pediatria</small>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Lead / Contato ===== -->
+      <section id="contato">
+        <div class="container grid lead">
+          <div>
+            <h2 class="section-title">Agende sua consulta</h2>
+            <p class="section-desc">
+              Preencha os dados e retornaremos com confirmação e orientações.
+            </p>
+            <ul class="ul">
+              <li>
+                <span class="badge">Tempo médio de resposta: 30–90 min</span>
+              </li>
+              <li class="muted">Endereço: Rua Exemplo, 123 — Centro</li>
+              <li class="muted">Horário: Seg–Sáb, 08h às 19h</li>
+            </ul>
+            <div class="spacer"></div>
+            <p class="muted">
+              Prefere WhatsApp?
+              <a
+                href="https://wa.me/55SEUNUMERO"
+                rel="noopener"
+                target="_blank"
+                class="pill"
+                >Falar agora</a
+              >
+            </p>
+          </div>
+
+          <form
+            class="form"
+            id="lead-form"
+            aria-labelledby="form-title"
+            novalidate>
+            <h3 id="form-title" style="margin: 0 0 6px">
+              Solicitar agendamento
+            </h3>
+            <p class="muted" style="margin: 0 0 12px">Leva menos de 1 minuto</p>
+
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" placeholder="Seu nome" required />
+
+            <label for="email">E-mail</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="voce@exemplo.com"
+              required />
+
+            <label for="telefone">WhatsApp</label>
+            <input
+              id="telefone"
+              name="telefone"
+              inputmode="tel"
+              placeholder="(DDD) 9XXXX-XXXX"
+              required />
+
+            <label for="especialidade">Especialidade</label>
+            <select id="especialidade" name="especialidade" required>
+              <option value="">Selecione…</option>
+              <option>Clínica Geral</option>
+              <option>Pediatria</option>
+              <option>Ginecologia</option>
+              <option>Cardiologia</option>
+              <option>Odontologia</option>
+              <option>Outro</option>
+            </select>
+
+            <label for="horario">Melhor horário</label>
+            <select id="horario" name="horario" required>
+              <option value="">Selecione…</option>
+              <option>Manhã</option>
+              <option>Tarde</option>
+              <option>Noite</option>
+            </select>
+
+            <label for="mensagem">Observações (opcional)</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              rows="3"
+              placeholder="Plano de saúde, sintomas, preferências…"></textarea>
+
+            <!-- Campos ocultos -->
+            <input type="hidden" name="utm_source" id="utm_source" />
+            <input type="hidden" name="utm_medium" id="utm_medium" />
+            <input type="hidden" name="utm_campaign" id="utm_campaign" />
+            <input type="hidden" name="utm_term" id="utm_term" />
+            <input type="hidden" name="utm_content" id="utm_content" />
+            <input type="hidden" name="referrer" id="referrer" />
+            <input type="hidden" name="cta" id="cta" />
+
+            <div
+              style="
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                margin-top: 12px;
+              ">
+              <button class="btn primary" type="submit">Enviar pedido</button>
+              <span
+                class="muted"
+                id="status"
+                role="status"
+                aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== FAQ ===== -->
+      <section>
+        <div class="container">
+          <h2 class="section-title">Perguntas frequentes</h2>
+          <details>
+            <summary>Atendem por convênio?</summary>
+            <p>
+              Sim. Informe seu plano no formulário para checarmos a cobertura.
+            </p>
+          </details>
+          <details>
+            <summary>Fazem telemedicina?</summary>
+            <p>
+              Sim, para especialidades elegíveis e conforme regulamentação do
+              CFM.
+            </p>
+          </details>
+          <details>
+            <summary>Como funciona a confirmação?</summary>
+            <p>
+              Após o envio, nossa equipe confirma por e-mail e WhatsApp com
+              data/horário disponíveis.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container foot">
+        <div>
+          <div class="brand" style="margin-bottom: 8px">
+            <div class="logo" aria-hidden="true"></div>
+            <strong>Clínica Vida Plena</strong>
+          </div>
+          <p class="muted">
+            Cuidar bem de você é a nossa especialidade. ©
+            <span id="y"></span> Vida Plena Saúde LTDA.
+          </p>
+        </div>
+        <div>
+          <strong>Institucional</strong>
+          <ul class="ul" style="margin-top: 8px">
+            <li><a href="#beneficios">Benefícios</a></li>
+            <li><a href="#como-funciona">Como funciona</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Contato</strong>
+          <ul class="ul" style="margin-top: 8px">
+            <li><a href="#contato">Formulário</a></li>
+            <li>
+              <a href="mailto:contato@vidaplena.com">contato@vidaplena.com</a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/5521995314300"
+                target="_blank"
+                rel="noopener"
+                >WhatsApp</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <strong>Legal</strong>
+          <ul class="ul" style="margin-top: 8px">
+            <li><a href="#">Termos</a></li>
+            <li><a href="#">Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Ano dinâmico
+      document.getElementById("y").textContent = new Date().getFullYear();
+
+      // Captura UTMs
+      (function captureUTM() {
+        const p = new URLSearchParams(location.search);
+        const set = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.value = val || "";
+        };
+        set("utm_source", p.get("utm_source"));
+        set("utm_medium", p.get("utm_medium"));
+        set("utm_campaign", p.get("utm_campaign"));
+        set("utm_term", p.get("utm_term"));
+        set("utm_content", p.get("utm_content"));
+        set("referrer", document.referrer);
+        document.querySelectorAll("[data-cta]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cta = document.getElementById("cta");
+            if (cta) cta.value = btn.getAttribute("data-cta");
+          });
+        });
+      })();
+
+      // ===== Envio do formulário =====
+      // 1) Defina sua URL do Apps Script no "GAS_ENDPOINT" abaixo.
+      // 2) O Apps Script vai gravar no Google Sheets, disparar e-mail e (opcional) WhatsApp Cloud API.
+
+      const GAS_ENDPOINT =
+        "https://script.google.com/macros/s/SEU_DEPLOY_ID/exec"; // <-- Trocar
+
+      const form = document.getElementById("lead-form");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const status = document.getElementById("status");
+        status.textContent = "Enviando…";
+        const data = Object.fromEntries(new FormData(form).entries());
+
+        try {
+          const r = await fetch(GAS_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "criarLead", payload: data }),
+          });
+          if (!r.ok) throw new Error("Falha no servidor");
+          const res = await r.json();
+          if (!res.ok) throw new Error(res.error || "Falha ao registrar");
+          status.textContent =
+            "Recebido! Vamos confirmar seu agendamento por e-mail/WhatsApp.";
+          form.reset();
+        } catch (err) {
+          // Fallback: abrir WhatsApp pré-preenchido (não é envio automático)
+          const msg = encodeURIComponent(
+            `*Novo agendamento*` +
+              `Nome: ${data.nome || ""}` +
+              `Email: ${data.email || ""}` +
+              `WhatsApp: ${data.telefone || ""}` +
+              `Especialidade: ${data.especialidade || ""}%` +
+              `Horário: ${data.horario || ""}` +
+              `Obs: ${data.mensagem || ""}`
+          );
+          const numero = "5521973697073";
+          window.open(`https://wa.me/${numero}?text=${msg}`, "_blank");
+          status.textContent =
+            "Servidor indisponível — abrimos o WhatsApp com a mensagem pronta.";
+        }
+      });
+    </script>
+
+    <!-- =============================================================
+  ========== BACKEND (APPS SCRIPT) – cole em Code.gs ===============
+  
+  // 1) No Google Drive, crie uma Planilha chamada "Leads Clínica".
+  //    Aba: "Leads" com cabeçalhos nas colunas A:H:
+  //    A: Timestamp | B: Nome | C: Email | D: WhatsApp | E: Especialidade | F: Horário | G: Mensagem | H: UTM JSON
+  // 2) No Apps Script (Editor de Script), cole o código abaixo em Code.gs
+  // 3) Implante em "Implantar" > "Aplicativo da Web" (Acesso: Qualquer pessoa com o link)
+  // 4) Copie a URL gerada e cole em GAS_ENDPOINT acima
+
+  const SHEET_NAME = 'Leads';
+  const SPREADSHEET_NAME = 'Leads Clínica';
+  const DESTINO_EMAIL = 'recepcao@vidaplena.com';
+
+  // (Opcional) WhatsApp Cloud API – preencha para enviar notificação automática
+  const WPP_TOKEN = 'EAAG...';          // gere um token de longa duração
+  const WPP_PHONE_ID = '123456789012345';
+  const WPP_ATIVADO = false;            // true para ativar
+
+  function doPost(e){
+    try{
+      const data = JSON.parse(e.postData.contents);
+      if (data.action === 'criarLead'){
+        const r = salvarLead(data.payload);
+        return respostaJSON({ ok:true, id:r.id });
+      }
+      return respostaJSON({ ok:false, error:'Ação inválida' }, 400);
+    }catch(err){
+      return respostaJSON({ ok:false, error: err.message }, 500);
+    }
+  }
+
+  function salvarLead(p){
+    const ss = getSheet_();
+    const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    if (sh.getLastRow() === 0){
+      sh.getRange(1,1,1,8).setValues([[
+        'Timestamp','Nome','Email','WhatsApp','Especialidade','Horario','Mensagem','UTM'
+      ]]);
+    }
+
+    const utm = JSON.stringify({
+      utm_source: p.utm_source || '',
+      utm_medium: p.utm_medium || '',
+      utm_campaign: p.utm_campaign || '',
+      utm_term: p.utm_term || '',
+      utm_content: p.utm_content || '',
+      referrer: p.referrer || '',
+      cta: p.cta || ''
+    });
+
+    const row = [new Date(), p.nome||'', p.email||'', p.telefone||'', p.especialidade||'', p.horario||'', p.mensagem||'', utm];
+    sh.appendRow(row);
+
+    // E-mail para recepção
+    const assunto = `Novo agendamento — ${p.nome || 'Paciente'}`;
+    const corpo = `Novo pedido de agendamento
+
+` +
+      `Nome: ${p.nome}
+`+
+      `Email: ${p.email}
+`+
+      `WhatsApp: ${p.telefone}
+`+
+      `Especialidade: ${p.especialidade}
+`+
+      `Horário: ${p.horario}
+`+
+      `Mensagem: ${p.mensagem || ''}
+
+`+
+      `UTM: ${utm}`;
+    MailApp.sendEmail(DESTINO_EMAIL, assunto, corpo);
+
+    // WhatsApp Cloud API (opcional): envia um texto para a recepção
+    if (WPP_ATIVADO){
+      try{
+        const msg = `Novo agendamento%0A`+
+          `Nome: ${encodeURIComponent(p.nome||'')}%0A`+
+          `Email: ${encodeURIComponent(p.email||'')}%0A`+
+          `WhatsApp: ${encodeURIComponent(p.telefone||'')}%0A`+
+          `Especialidade: ${encodeURIComponent(p.especialidade||'')}%0A`+
+          `Horário: ${encodeURIComponent(p.horario||'')}`;
+        enviarWhatsApp_('55SEUNUMERO', decodeURIComponent(msg)); // número da recepção
+      }catch(e){ Logger.log('Falha WPP: ' + e.message); }
+    }
+
+    return { id: sh.getLastRow() };
+  }
+
+  function getSheet_(){
+    const files = DriveApp.getFilesByName(SPREADSHEET_NAME);
+    if (files.hasNext()){
+      const file = files.next();
+      return SpreadsheetApp.open(file);
+    }
+    return SpreadsheetApp.create(SPREADSHEET_NAME);
+  }
+
+  function respostaJSON(obj, code){
+    return ContentService
+      .createTextOutput(JSON.stringify(obj))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  function enviarWhatsApp_(to, message){
+    if (!WPP_ATIVADO) return;
+    const url = `https://graph.facebook.com/v21.0/${WPP_PHONE_ID}/messages`;
+    const payload = {
+      messaging_product: 'whatsapp',
+      to: to, // formato 55DDDNÚMERO
+      type: 'text',
+      text: { body: message }
+    };
+    const params = {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { Authorization: `Bearer ${WPP_TOKEN}` },
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    };
+    const res = UrlFetchApp.fetch(url, params);
+    Logger.log(res.getResponseCode());
+    Logger.log(res.getContentText());
+  }
+  ============================================================= -->
+  </body>
+</html>
